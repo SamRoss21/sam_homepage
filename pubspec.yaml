@@ -23,4 +23,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/Sam_Photo.jpeg
-    - assets/SP2024.pdf
+    - assets/SamRossCVau25.pdf
+    - assets/bio.txt

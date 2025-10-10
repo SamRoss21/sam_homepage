@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'home.dart';
+import 'my_page.dart';
 
 void main() {
   runApp(const MainApp());
@@ -11,8 +11,10 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      theme: ThemeData(scaffoldBackgroundColor: Color.fromARGB(255, 249, 245, 255), iconTheme: IconThemeData(color: Color.fromARGB(255, 51, 10, 111))),
-      home: Home()
-    );
+        theme: ThemeData(
+            scaffoldBackgroundColor: const Color.fromARGB(255, 249, 245, 255),
+            iconTheme:
+                const IconThemeData(color: Color.fromARGB(255, 51, 10, 111))),
+        home: const MyPage());
   }
 }

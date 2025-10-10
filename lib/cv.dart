@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sam_homepage/myBar.dart';
 import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 import 'sidebar.dart';
 
@@ -8,25 +7,46 @@ class CV extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const myBar(),
-      body: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [const SideBar(),
-          Expanded(
-            child: Container(
-              clipBehavior: Clip.antiAlias,
-              width: 600,
-              margin: const EdgeInsets.only(left: 50, right: 250, top: 50, bottom: 50),
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(20.0)),
-              ),
-              child:SfPdfViewer.asset('assets/SP2024.pdf'),
+    Widget cv = Container(
+      width: 1200,
+      height: 1200,
+      clipBehavior: Clip.antiAlias,
+      decoration: const BoxDecoration(
+        borderRadius: BorderRadius.all(Radius.circular(20.0)),
+      ),
+      child: SfPdfViewer.asset('assets/SamRossCVau25.pdf'),
+    );
+
+    return Scaffold(body: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+      if (constraints.maxWidth < 600) {
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20.0),
+            child: Column(
+              children: [const SideBar(), cv],
             ),
           ),
-        ],
-      ),
-    );
+        );
+      } else {
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SideBar(),
+                Expanded(
+                    child: Padding(
+                  padding: const EdgeInsets.only(left: 10.0),
+                  child: cv,
+                ))
+              ],
+            ),
+          ),
+        );
+      }
+    }));
   }
 }

@@ -1,31 +1,81 @@
 import 'package:flutter/material.dart';
-import 'myBar.dart';
+import 'package:flutter/services.dart';
 import 'sidebar.dart';
 
-class Home extends StatelessWidget {
+class Home extends StatefulWidget {
   const Home({super.key});
 
   @override
+  State<Home> createState() => _HomeState();
+}
+
+class _HomeState extends State<Home> {
+  String bio = "";
+
+  //source: https://www.geeksforgeeks.org/flutter/flutter-load-text-assets/
+  @override
+  void initState() {
+    super.initState();
+    loadAsset();
+  }
+
+  Future<void> loadAsset() async {
+    String fileText = await rootBundle.loadString('assets/bio.txt');
+    setState(() {
+      bio = fileText;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const myBar(),
-      body: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [const SideBar(),
-          Expanded(
-            child: Container(
-              height: 200,
-              margin: const EdgeInsets.only(left: 50, right: 250, top: 50),
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(20.0)),
-                color: Colors.white,
-              ),
-              child: const Padding(padding:EdgeInsets.all(20), child: Text("I am a third year Ph.D. student at the University of Washington, advised by Ben Shapiro. My research interests are in interface design and CS education. I am particularly interested in developing interface design tools with a focus on end-user modifiability. I hold a BA in Computer Science from Barnard College, and am a recipient of the NSF Graduate Research Fellowship.", style: TextStyle(fontSize: 17),),),
-            ),
+    Widget home = Container(
+      decoration: const BoxDecoration(
+        borderRadius: BorderRadius.all(Radius.circular(20.0)),
+        color: Colors.white,
+      ),
+      child: Container(
+        alignment: Alignment.topLeft,
+        child: Padding(
+          padding:
+              const EdgeInsets.only(top: 30, left: 30, right: 30, bottom: 30),
+          child: Text(
+            bio,
+            style: const TextStyle(fontSize: 17),
           ),
-        ],
+        ),
       ),
     );
+
+    return Scaffold(body: LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) {
+      if (constraints.maxWidth < 600) {
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20.0),
+            child: Column(
+              children: [const SideBar(), home],
+            ),
+          ),
+        );
+      } else {
+        return SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20.0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const SideBar(),
+                Expanded(
+                    child: Padding(
+                  padding: const EdgeInsets.only(left: 10.0),
+                  child: home,
+                ))
+              ],
+            ),
+          ),
+        );
+      }
+    }));
   }
 }
