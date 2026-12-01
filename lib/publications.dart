@@ -36,19 +36,22 @@ class Publications extends StatelessWidget {
                     style: const TextStyle(fontSize: 15),
                     children: <TextSpan>[
                       const TextSpan(text: "1. "),
+                      const TextSpan(text: "Abigail Williams,"),
                       const TextSpan(
                           text: ''' Sam H. Ross ''',
                           style: TextStyle(fontWeight: FontWeight.bold)),
                       const TextSpan(
                           text:
-                              ''', Yunseo Lee, Coco K. Lee, Jayne Everson, R. Benjamin Shapiro. 2025. Affordances of Sketched Notations for Multimodal UI Design and Development Tools. 2025 IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC) '''),
+                              ''', R. Benjamin Shapiro. (2026). Teacher agency in learning
+sciences co-design: Dubious or undocumented? In Proceedings of the International Conference of
+the Learning Sciences (pp. 1283–1287). International Society of the Learning Sciences '''),
                       TextSpan(
-                        text: "https://arxiv.org/abs/2508.09342",
+                        text: "https://doi.org/10.22318/icls2026.888706",
                         style: const TextStyle(
                             color: Color.fromARGB(255, 94, 39, 176)),
                         recognizer: TapGestureRecognizer()
                           ..onTap = () => launchUrl(
-                              Uri.parse('https://arxiv.org/abs/2508.09342')),
+                              Uri.parse('https://doi.org/10.22318/icls2026.888706')),
                       )
                     ]),
               ),
@@ -63,6 +66,33 @@ class Publications extends StatelessWidget {
                     style: const TextStyle(fontSize: 15),
                     children: <TextSpan>[
                       const TextSpan(text: "2. "),
+                      const TextSpan(
+                          text: ''' Sam H. Ross ''',
+                          style: TextStyle(fontWeight: FontWeight.bold)),
+                      const TextSpan(
+                          text:
+                              ''', Yunseo Lee, Coco K. Lee, Jayne Everson, R. Benjamin Shapiro. 2025. Affordances of Sketched Notations for Multimodal UI Design and Development Tools. 2025 IEEE Symposium on Visual Languages and Human-Centric Computing (VL/HCC) '''),
+                      TextSpan(
+                        text: "https://doi.org/10.1109/VL-HCC65237.2025.00042",
+                        style: const TextStyle(
+                            color: Color.fromARGB(255, 94, 39, 176)),
+                        recognizer: TapGestureRecognizer()
+                          ..onTap = () => launchUrl(
+                              Uri.parse('https://doi.org/10.1109/VL-HCC65237.2025.00042')),
+                      )
+                    ]),
+              ),
+            ),
+          ),
+          Container(
+            alignment: Alignment.topLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 30, left: 30, right: 30),
+              child: Text.rich(
+                TextSpan(
+                    style: const TextStyle(fontSize: 15),
+                    children: <TextSpan>[
+                      const TextSpan(text: "3. "),
                       const TextSpan(
                           text: ''' Sam Ross ''',
                           style: TextStyle(fontWeight: FontWeight.bold)),
@@ -90,7 +120,7 @@ class Publications extends StatelessWidget {
                     style: const TextStyle(fontSize: 15),
                     children: <TextSpan>[
                       const TextSpan(
-                          text: "3. Lydia B Chilton, Ecenaz Jen Ozmen, "),
+                          text: "4. Lydia B Chilton, Ecenaz Jen Ozmen, "),
                       const TextSpan(
                           text: ''' Sam H. Ross ''',
                           style: TextStyle(fontWeight: FontWeight.bold)),
@@ -118,7 +148,7 @@ class Publications extends StatelessWidget {
                 TextSpan(
                     style: const TextStyle(fontSize: 15),
                     children: <TextSpan>[
-                      const TextSpan(text: "4. "),
+                      const TextSpan(text: "5. "),
                       const TextSpan(
                           text: ''' Sam H. Ross ''',
                           style: TextStyle(fontWeight: FontWeight.bold)),

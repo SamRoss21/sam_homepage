@@ -14,7 +14,7 @@ class CV extends StatelessWidget {
       decoration: const BoxDecoration(
         borderRadius: BorderRadius.all(Radius.circular(20.0)),
       ),
-      child: SfPdfViewer.asset('assets/SamRossCVau25.pdf'),
+      child: SfPdfViewer.asset('assets/SamRossCV_au26.pdf'),
     );
 
     return Scaffold(body: LayoutBuilder(
